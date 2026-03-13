@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Propuesta Estructura Home SEO — Telemax</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0D1B2A;--red:#C0392B;--red-light:#E74C3C;--steel:#1E3A5F;--steel-light:#2E5B8A;--silver:#BDC3C7;--light:#F4F6F8;--white:#FFFFFF;--accent:#F39C12;--text:#2C3E50;--muted:#7F8C8D;--border:#D5DBE1;--tag-bg:#E8F4FD;--tag-color:#1E3A5F;--green:#1A7A4A}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Barlow',sans-serif;background:#F0F3F7;color:var(--text)}
+.page-header{background:var(--navy);padding:24px 40px;display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid var(--red)}
+.page-header h1{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:700;color:var(--white);letter-spacing:1px;text-transform:uppercase}
+.page-header span{color:var(--red-light);font-size:12px;font-weight:500;letter-spacing:2px;text-transform:uppercase}
+.container{max-width:960px;margin:0 auto;padding:36px 24px 80px}
+.intro-note{background:var(--steel);color:var(--white);border-radius:10px;padding:18px 22px;margin-bottom:32px;font-size:14px;line-height:1.6;border-left:4px solid var(--accent)}
+.intro-note strong{color:var(--accent)}
+.section-block{background:var(--white);border-radius:12px;margin-bottom:22px;overflow:hidden;box-shadow:0 2px 12px rgba(13,27,42,.08);border:1px solid var(--border)}
+.section-header{display:flex;align-items:center;gap:14px;padding:14px 22px;background:var(--navy);border-bottom:2px solid var(--red)}
+.section-header.light{background:var(--steel)}
+.section-header.accent-h{background:var(--red)}
+.section-number{width:30px;height:30px;border-radius:50%;background:var(--red);color:var(--white);font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.section-header.accent-h .section-number{background:rgba(255,255,255,.25)}
+.section-header.light .section-number{background:var(--red)}
+.section-title{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;color:var(--white);text-transform:uppercase;letter-spacing:1.5px;flex:1}
+.section-label{font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.55);background:rgba(255,255,255,.1);padding:3px 10px;border-radius:20px}
+.section-body{padding:22px}
+.wireframe{background:#F7F9FB;border:2px dashed var(--border);border-radius:8px;padding:18px;margin-bottom:18px;position:relative}
+.wireframe-label{position:absolute;top:-11px;left:16px;background:var(--accent);color:var(--navy);font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;padding:2px 10px;border-radius:20px}
+.fields-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.fields-grid.three{grid-template-columns:1fr 1fr 1fr}
+.fields-grid.full{grid-template-columns:1fr}
+.field{background:var(--light);border-radius:8px;padding:13px 15px;border-left:3px solid var(--steel-light)}
+.field.red{border-left-color:var(--red)}
+.field.accent-f{border-left-color:var(--accent)}
+.field.green{border-left-color:var(--green)}
+.field-type{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:6px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tag{background:var(--tag-bg);color:var(--tag-color);padding:1px 7px;border-radius:10px;font-size:9px;font-weight:700;letter-spacing:1px}
+.tag.kw{background:#FEF9E7;color:#9A6500}
+.tag.seo{background:#EAF5EA;color:#1A7A4A}
+.field-content{font-size:14px;font-weight:600;color:var(--navy);line-height:1.4}
+.field-sub{font-size:12px;color:var(--muted);margin-top:4px;font-weight:400;line-height:1.4}
+.kw-section{margin-top:14px;padding:12px 16px;background:#FFFBF0;border-radius:8px;border:1px solid #F5DEB3}
+.kw-section-title{font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#9A6500;margin-bottom:8px}
+.kw-badges{display:flex;flex-wrap:wrap;gap:6px}
+.kw-badge{background:#FEF3CD;color:#7A5000;border:1px solid #F5C842;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600}
+.kw-badge.high{background:#FDE2E2;color:#8B0000;border-color:#F5A5A5}
+.kw-badge.vol{background:#E0F0FF;color:#003A7A;border-color:#90C8F0}
+.seo-note{background:#EAF7EF;border:1px solid #A8DDB8;border-radius:8px;padding:12px 16px;margin-top:14px;font-size:12px;color:#1A5C35;line-height:1.5}
+.seo-note strong{color:#0F3D22}
+.warn-note{background:#FFF8E0;border:1px solid #F5C842;border-radius:8px;padding:12px 16px;margin-top:14px;font-size:12px;color:#7A5000;line-height:1.5}
+.divider{height:1px;background:var(--border);margin:18px 0}
+.product-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.product-card{background:var(--light);border-radius:8px;padding:14px;border:1px solid var(--border);text-align:center}
+.product-card .icon{font-size:26px;margin-bottom:7px}
+.product-card .pc-title{font-size:12px;font-weight:700;color:var(--navy);margin-bottom:4px}
+.product-card .pc-sub{font-size:11px;color:var(--muted);margin-bottom:8px;line-height:1.4}
+.cta-pill{padding:6px 14px;border-radius:6px;font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;display:inline-flex;align-items:center;gap:5px}
+.cta-pill.primary{background:var(--red);color:var(--white)}
+.schema-block{background:#1E1E2E;border-radius:8px;padding:14px 16px;margin-top:14px;font-family:'Courier New',monospace;font-size:11px;color:#A8D8A8;line-height:1.7}
+.schema-block .s-key{color:#89CFF0}
+.schema-block .s-val{color:#FFD700}
+.footer-note{background:var(--navy);border-radius:10px;padding:20px 24px;color:rgba(255,255,255,.75);font-size:13px;line-height:1.6;margin-top:30px;border-left:4px solid var(--accent)}
+.footer-note h4{color:var(--white);font-size:14px;font-weight:700;margin-bottom:10px;text-transform:uppercase;letter-spacing:1px}
+.footer-note ul{list-style:none;display:flex;flex-direction:column;gap:7px}
+.footer-note ul li::before{content:"→ ";color:var(--accent);font-weight:700}
+@media(max-width:640px){.fields-grid,.fields-grid.three,.product-cards{grid-template-columns:1fr}.container{padding:18px 12px 60px}}
+</style>
+</head>
+<body>
+<div class="page-header">
+  <h1>Propuesta SEO — Estructura Home Telemax.es</h1>
+  <span>Análisis Ahrefs · Marzo 2026</span>
+</div>
+<div class="container">
+
+<div class="intro-note">
+  Cada bloque del wireframe mapeado con las <strong>keywords objetivo</strong> del análisis SEO. Badges en <strong style="color:#F5C842">amarillo</strong> = keywords que Telemax ya posiciona o puede posicionar con KD=0 de forma inmediata.
+</div>
+
+<!-- SECCIÓN 1 HERO -->
+<div class="section-block">
+  <div class="section-header">
+    <div class="section-number">1</div>
+    <div class="section-title">Hero — H1 + H2 + P + 3 CTAs</div>
+    <div class="section-label">Above the fold</div>
+  </div>
+  <div class="section-body">
+    <div class="wireframe">
+      <div class="wireframe-label">Wireframe → Hero</div>
+      <div style="text-align:center;padding:8px 0;color:var(--muted);font-size:12px;font-style:italic">[Logo] &nbsp;·&nbsp; [Menú: Telemandos · Aplicaciones · Soporte · Contacto] &nbsp;·&nbsp; [Tel. + CTA contacto]</div>
+      <hr style="border:1px dashed var(--border);margin:10px 0">
+      <div style="text-align:center;font-size:11px;color:var(--muted);margin-bottom:10px">H1 · H2 · P (centrado o alineado con imagen de fondo)</div>
+      <div style="display:flex;justify-content:center;gap:10px">
+        <span style="background:var(--red);color:white;padding:6px 14px;border-radius:5px;font-size:11px;font-weight:700">CTA 1 Principal</span>
+        <span style="background:var(--steel);color:white;padding:6px 14px;border-radius:5px;font-size:11px;font-weight:700">CTA 2 Secundario</span>
+        <span style="background:var(--steel);color:white;padding:6px 14px;border-radius:5px;font-size:11px;font-weight:700">CTA 3 Contacto</span>
+      </div>
+    </div>
+
+    <div class="fields-grid full">
+      <div class="field red">
+        <div class="field-type">H1 — Encabezado principal <span class="tag seo">SEO CRÍTICO</span> <span class="tag kw">KW Principal · 300 vol/mes</span></div>
+        <div class="field-content">Telemando Industrial: Fabricación y Venta para Grúas, Cabrestantes y Plataformas Elevadoras</div>
+        <div class="field-sub">Incluye "telemando" (pos.10 → objetivo Top 5, 300 vol/mes, KD 0) + "industrial" como contexto. Máxima prioridad de corrección — el H1 actual tiene 127 caracteres y es ineficaz.</div>
+      </div>
+    </div>
+
+    <div class="fields-grid">
+      <div class="field accent-f">
+        <div class="field-type">H2 — Subtítulo <span class="tag kw">KW secundarias</span></div>
+        <div class="field-content">Telemandos industriales Zepro, Dhollandia y Cabrestante. Fabricación propia, repuestos y reparación con garantía.</div>
+        <div class="field-sub">Captura "telemandos industriales" (pos.2, 70 vol) + Zepro (30 vol, KD 0) + Dhollandia (pos.5). Un H2 = tres keywords sin sobreoptimizar.</div>
+      </div>
+      <div class="field">
+        <div class="field-type">P — Descripción de confianza <span class="tag">E-E-A-T</span></div>
+        <div class="field-content">Especialistas en control remoto industrial desde [año]. Soluciones compatibles con las principales marcas del sector. Envío 24-48h y servicio de reparación con garantía escrita.</div>
+        <div class="field-sub">Refuerza E-E-A-T (Experiencia, Autoridad, Confianza). Google lo valora para negocios industriales B2B.</div>
+      </div>
+    </div>
+
+    <div class="fields-grid three">
+      <div class="field green">
+        <div class="field-type">CTA 1 — Principal <span class="tag seo">Alta conversión</span></div>
+        <div class="field-content">→ Ver telemandos industriales</div>
+        <div class="field-sub">Ancla con keyword exacta · Link: /telemandos/ · Color rojo destacado</div>
+      </div>
+      <div class="field">
+        <div class="field-type">CTA 2 — Aplicaciones</div>
+        <div class="field-content">→ Buscar por aplicación</div>
+        <div class="field-sub">Link: /aplicaciones/ · Impulsa el nuevo hub de aplicaciones que falta</div>
+      </div>
+      <div class="field">
+        <div class="field-type">CTA 3 — Contacto urgente</div>
+        <div class="field-content">→ Pedir presupuesto</div>
+        <div class="field-sub">Añadir teléfono o WhatsApp visible · Alta intención de compra B2B</div>
+      </div>
+    </div>
+
+    <div class="kw-section">
+      <div class="kw-section-title">⚡ Keywords activadas en esta sección</div>
+      <div class="kw-badges">
+        <span class="kw-badge high">telemando — pos.10 → Top5 (300 vol, KD 0)</span>
+        <span class="kw-badge">telemandos industriales — pos.2 (70 vol)</span>
+        <span class="kw-badge">mando plataforma elevadora zepro (30 vol)</span>
+        <span class="kw-badge">mando plataforma elevadora dhollandia</span>
+        <span class="kw-badge vol">control remoto industrial</span>
+        <span class="kw-badge">mandos — pos.4 (60 vol)</span>
+      </div>
+    </div>
+    <div class="seo-note">
+      <strong>Meta Title propuesto:</strong> "Telemando Industrial | Grúas, Zepro, Dhollandia | Telemax" (55 chars) &nbsp;·&nbsp; <strong>Meta Description:</strong> "Fabricantes de telemandos industriales para grúas, cabrestantes y plataformas elevadoras. Compatibles con Zepro y Dhollandia. Envío 24h y reparación con garantía." (160 chars)
+    </div>
+  </div>
+</div>
+
+<!-- SECCIÓN 2 QUÉ ES EL PRODUCTO -->
+<div class="section-block">
+  <div class="section-header light">
+    <div class="section-number">2</div>
+    <div class="section-title">¿Qué es el producto? — H2 + P + IMG + CTA</div>
+    <div class="section-label">Informativo · Confianza</div>
+  </div>
+  <div class="section-body">
+    <div class="wireframe">
+      <div class="wireframe-label">Wireframe → "¿Qué es el producto?"</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:center">
+        <div>
+          <div style="font-size:11px;color:var(--muted);margin-bottom:8px">H2 · P · CTA</div>
+          <div style="height:55px;background:var(--border);border-radius:6px"></div>
+          <div style="height:28px;background:var(--red);border-radius:6px;margin-top:10px;width:130px"></div>
+        </div>
+        <div style="height:110px;background:var(--border);border-radius:6px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px">IMG producto en uso real</div>
+      </div>
+    </div>
+
+    <div class="fields-grid full">
+      <div class="field accent-f">
+        <div class="field-type">H2 — Encabezado <span class="tag kw">Featured Snippet · 300 vol</span></div>
+        <div class="field-content">¿Qué es un telemando industrial y para qué sirve?</div>
+        <div class="field-sub">Formato pregunta = activa featured snippet en Google para "telemando". Primera posición visual sin estar en #1.</div>
+      </div>
+    </div>
+
+    <div class="fields-grid">
+      <div class="field">
+        <div class="field-type">P — Texto informativo <span class="tag">150-200 palabras óptimo</span></div>
+        <div class="field-content">Un telemando industrial es un sistema de control remoto por radiofrecuencia (433 MHz o 868 MHz) que permite operar maquinaria pesada a distancia con total seguridad. Se utiliza en grúas, cabrestantes, plataformas elevadoras y polipastos, eliminando la necesidad de operadores en zonas de riesgo. Incluye sistemas de seguridad como el interruptor de hombre muerto y parada de emergencia.</div>
+        <div class="field-sub">Incluye: 433 MHz, 868 MHz, grúas, cabrestantes, hombre muerto → keywords de competencia sin explotar por Telemax actualmente.</div>
+      </div>
+      <div class="field green">
+        <div class="field-type">IMG — Criterios SEO <span class="tag seo">Corrección urgente</span></div>
+        <div class="field-content">Foto del telemando más vendido, en uso real sobre una grúa o plataforma</div>
+        <div class="field-sub">
+          <strong>ALT:</strong> "telemando industrial para grúa — control remoto Telemax"<br>
+          <strong>TITLE:</strong> "Telemando industrial Telemax — fabricación propia España"<br>
+          <strong>Formato:</strong> WebP · Dimensiones explícitas width/height (corrige CLS)
+        </div>
+      </div>
+    </div>
+
+    <div class="fields-grid full">
+      <div class="field">
+        <div class="field-type">CTA — Enlace interno con ancla keyword</div>
+        <div class="field-content">→ Ver todos los telemandos industriales</div>
+        <div class="field-sub">Texto ancla exacto con keyword · Link: /telemandos/ · Construye autoridad interna</div>
+      </div>
+    </div>
+
+    <div class="kw-section">
+      <div class="kw-section-title">⚡ Keywords activadas en esta sección</div>
+      <div class="kw-badges">
+        <span class="kw-badge high">telemando (featured snippet)</span>
+        <span class="kw-badge">433 MHz vs 868 MHz (sin competencia)</span>
+        <span class="kw-badge high">mando hombre muerto (50 vol, KD 0, CPC $118)</span>
+        <span class="kw-badge">grúa con mando a distancia</span>
+        <span class="kw-badge vol">control remoto industrial</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECCIÓN 3 POR QUÉ ELEGIRNOS -->
+<div class="section-block">
+  <div class="section-header">
+    <div class="section-number">3</div>
+    <div class="section-title">¿Por qué elegirnos? — H2 + 3 columnas H3 + P + CTA</div>
+    <div class="section-label">Diferenciación · E-E-A-T</div>
+  </div>
+  <div class="section-body">
+    <div class="wireframe">
+      <div class="wireframe-label">Wireframe → Columnas "¿Por qué?"</div>
+      <div style="text-align:center;font-size:11px;color:var(--muted);margin-bottom:10px">H2 centrado</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
+        <div style="background:var(--light);border-radius:6px;padding:10px;text-align:center">
+          <div style="font-size:10px;color:var(--muted)">H3 · P · CTA</div>
+          <div style="height:45px;background:var(--border);border-radius:4px;margin:8px 0"></div>
+          <div style="height:20px;background:var(--red);border-radius:4px;width:80px;margin:0 auto"></div>
+        </div>
+        <div style="background:var(--light);border-radius:6px;padding:10px;text-align:center">
+          <div style="font-size:10px;color:var(--muted)">H3 · P · CTA</div>
+          <div style="height:45px;background:var(--border);border-radius:4px;margin:8px 0"></div>
+          <div style="height:20px;background:var(--red);border-radius:4px;width:80px;margin:0 auto"></div>
+        </div>
+        <div style="background:var(--light);border-radius:6px;padding:10px;text-align:center">
+          <div style="font-size:10px;color:var(--muted)">H3 · P · CTA</div>
+          <div style="height:45px;background:var(--border);border-radius:4px;margin:8px 0"></div>
+          <div style="height:20px;background:var(--red);border-radius:4px;width:80px;margin:0 auto"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fields-grid full">
+      <div class="field accent-f">
+        <div class="field-type">H2 — Encabezado de sección <span class="tag kw">Autoridad temática</span></div>
+        <div class="field-content">Fabricantes especializados en control remoto industrial</div>
+        <div class="field-sub">Refuerza autoridad temática + incluye "control remoto industrial" de forma natural</div>
+      </div>
+    </div>
+
+    <div class="product-cards">
+      <div class="product-card">
+        <div class="icon">🏭</div>
+        <div class="pc-title"><span style="font-size:9px;background:var(--navy);color:white;padding:1px 6px;border-radius:3px;margin-right:4px">H3</span>Fabricación propia</div>
+        <div class="pc-sub">Diseñamos y fabricamos nuestros telemandos en España. Compatibilidad garantizada con Zepro, Dhollandia y principales marcas del sector.</div>
+        <div style="display:flex;justify-content:center"><span class="cta-pill primary">→ Nuestros productos</span></div>
+        <div style="margin-top:9px;font-size:10px;color:var(--muted)">KW: fabricación telemandos · mandos industriales España</div>
+      </div>
+      <div class="product-card">
+        <div class="icon">🔧</div>
+        <div class="pc-title"><span style="font-size:9px;background:var(--navy);color:white;padding:1px 6px;border-radius:3px;margin-right:4px">H3</span>Repuestos y reparación</div>
+        <div class="pc-sub">Servicio técnico especializado. Reparamos cualquier telemando industrial con garantía escrita. Recogida y entrega incluidas.</div>
+        <div style="display:flex;justify-content:center"><span class="cta-pill primary">→ Servicio técnico</span></div>
+        <div style="margin-top:9px;font-size:10px;color:var(--muted)">KW: reparación telemandos · repuestos mando grúa</div>
+      </div>
+      <div class="product-card">
+        <div class="icon">🛡️</div>
+        <div class="pc-title"><span style="font-size:9px;background:var(--navy);color:white;padding:1px 6px;border-radius:3px;margin-right:4px">H3</span>Seguridad certificada</div>
+        <div class="pc-sub">Sistemas con interruptor de hombre muerto, parada de emergencia y certificación CE. Normativa industrial europea cumplida.</div>
+        <div style="display:flex;justify-content:center"><span class="cta-pill primary">→ Seguridad</span></div>
+        <div style="margin-top:9px;font-size:10px;color:var(--muted)">KW: mando hombre muerto · interruptor hombre muerto (50 vol, KD 0)</div>
+      </div>
+    </div>
+
+    <div class="kw-section">
+      <div class="kw-section-title">⚡ Keywords activadas en esta sección</div>
+      <div class="kw-badges">
+        <span class="kw-badge">fabricación telemandos industriales</span>
+        <span class="kw-badge high">mando hombre muerto (50 vol, KD 0, CPC $118)</span>
+        <span class="kw-badge high">interruptor hombre muerto (30 vol, KD 0, CPC $45)</span>
+        <span class="kw-badge">reparación mando grúa</span>
+        <span class="kw-badge">repuestos telemando</span>
+        <span class="kw-badge">certificación CE telemandos</span>
+      </div>
+    </div>
+    <div class="warn-note">💡 <strong>Oportunidad crítica:</strong> "Interruptor de hombre muerto" tiene CPC de $45 (alta intención comercial) y KD=0. Tyroremotes aparece en pos.9, Telemax completamente ausente. Esta sección + un artículo de blog capturarían ese tráfico sin competencia real.</div>
+  </div>
+</div>
+
+<!-- SECCIÓN 4 TIENDA -->
+<div class="section-block">
+  <div class="section-header light">
+    <div class="section-number">4</div>
+    <div class="section-title">Tienda — CTA Acceso + Parrilla productos filtrada</div>
+    <div class="section-label">Transaccional · Conversión</div>
+  </div>
+  <div class="section-body">
+    <div class="wireframe">
+      <div class="wireframe-label">Wireframe → Tienda + Accesorios</div>
+      <div style="display:flex;gap:10px;margin-bottom:12px;justify-content:center">
+        <span style="background:var(--red);color:white;padding:5px 16px;border-radius:5px;font-size:11px;font-weight:700">Ver Tienda Telemandos</span>
+        <span style="background:var(--steel);color:white;padding:5px 16px;border-radius:5px;font-size:11px;font-weight:700">Repuestos y Accesorios</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+        <div style="height:75px;background:var(--border);border-radius:6px"></div>
+        <div style="height:75px;background:var(--border);border-radius:6px"></div>
+        <div style="height:75px;background:var(--border);border-radius:6px"></div>
+      </div>
+      <div style="font-size:10px;color:var(--muted);text-align:right;margin-top:7px">Parrilla filtrada con enlace directo a compra (wireframe)</div>
+    </div>
+
+    <div class="fields-grid full">
+      <div class="field accent-f">
+        <div class="field-type">H2 — Encabezado tienda <span class="tag kw">Intención transaccional</span></div>
+        <div class="field-content">Comprar telemandos industriales — Envío 24-48h a toda España</div>
+        <div class="field-sub">Orienta la sección a intención de compra directa + refuerza "telemandos industriales" en tercer uso de la página</div>
+      </div>
+    </div>
+
+    <div class="fields-grid">
+      <div class="field green">
+        <div class="field-type">CTA Principal</div>
+        <div class="field-content">→ Ver todos los telemandos</div>
+        <div class="field-sub">Ancla: "telemandos industriales" · Link: /telemandos/</div>
+      </div>
+      <div class="field">
+        <div class="field-type">CTA Secundario</div>
+        <div class="field-content">→ Repuestos y accesorios</div>
+        <div class="field-sub">Ancla: "repuestos telemando" · Link: /telemandos/accesorios/</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div style="font-size:13px;font-weight:700;color:var(--navy);margin-bottom:12px">Categorías en la parrilla — el nombre de categoría = keyword exacta:</div>
+
+    <div class="product-cards">
+      <div class="product-card">
+        <div class="icon">🏗️</div>
+        <div class="pc-title">Telemandos para grúas</div>
+        <div class="pc-sub">Mando a distancia para grúa articulada, pluma y torre</div>
+        <div style="margin-top:7px;font-size:10px;color:var(--muted)">KW: grúa con mando a distancia · mandos a distancia para grúas</div>
+      </div>
+      <div class="product-card">
+        <div class="icon">⚙️</div>
+        <div class="pc-title">Mandos Zepro</div>
+        <div class="pc-sub">Mando plataforma elevadora Zepro — compatible todas las series</div>
+        <div style="margin-top:7px;font-size:10px;color:var(--muted)">KW: mando plataforma elevadora zepro (pos.6, 30 vol, KD 0)</div>
+      </div>
+      <div class="product-card">
+        <div class="icon">🚛</div>
+        <div class="pc-title">Mandos Dhollandia</div>
+        <div class="pc-sub">Mando plataforma elevadora Dhollandia — repuesto original y compatible</div>
+        <div style="margin-top:7px;font-size:10px;color:var(--muted)">KW: mando plataforma elevadora dhollandia (pos.5)</div>
+      </div>
+      <div class="product-card">
+        <div class="icon">🔩</div>
+        <div class="pc-title">Mandos cabrestante</div>
+        <div class="pc-sub">Control remoto para cabrestante industrial — varios modelos</div>
+        <div style="margin-top:7px;font-size:10px;color:var(--muted)">KW: cabrestante mando a distancia · telemando cabrestante</div>
+      </div>
+      <div class="product-card">
+        <div class="icon">📦</div>
+        <div class="pc-title">Equipos transmisor-receptor</div>
+        <div class="pc-sub">Kits completos transmisor + receptor para instalación directa</div>
+        <div style="margin-top:7px;font-size:10px;color:var(--muted)">KW: equipo transmisor receptor telemando industrial</div>
+      </div>
+      <div class="product-card">
+        <div class="icon">🛠️</div>
+        <div class="pc-title">Repuestos y accesorios</div>
+        <div class="pc-sub">Fundas, baterías, antenas y piezas para telemandos industriales</div>
+        <div style="margin-top:7px;font-size:10px;color:var(--muted)">KW: repuestos telemando · accesorios control remoto industrial</div>
+      </div>
+    </div>
+
+    <div class="kw-section">
+      <div class="kw-section-title">⚡ Keywords activadas en esta sección</div>
+      <div class="kw-badges">
+        <span class="kw-badge high">mando plataforma elevadora zepro (30 vol, KD 0)</span>
+        <span class="kw-badge high">mando plataforma elevadora dhollandia (pos.5)</span>
+        <span class="kw-badge vol">mandos a distancia para grúas (Tarsoman pos.9)</span>
+        <span class="kw-badge">telemandos industriales (pos.2)</span>
+        <span class="kw-badge">mandos (pos.4, 60 vol)</span>
+        <span class="kw-badge">distribuidor hidráulico mando a distancia</span>
+      </div>
+    </div>
+    <div class="seo-note"><strong>Enlazado interno:</strong> Cada tarjeta enlaza a su URL con texto ancla que contiene la keyword. Ej: <em>/aplicaciones/telemandos-para-gruas/</em> con ancla "Telemandos para grúas industriales". Construye autoridad temática desde la home hacia las landings de aplicación.</div>
+  </div>
+</div>
+
+<!-- SECCIÓN 5 FAQ -->
+<div class="section-block">
+  <div class="section-header accent-h">
+    <div class="section-number">5</div>
+    <div class="section-title">FAQ — Schema FAQPage + Rich Results</div>
+    <div class="section-label">Featured Snippets · CTR +20%</div>
+  </div>
+  <div class="section-body">
+    <div class="fields-grid full">
+      <div class="field accent-f">
+        <div class="field-type">H2 — Encabezado FAQ</div>
+        <div class="field-content">Preguntas frecuentes sobre telemandos industriales</div>
+        <div class="field-sub">Tercer uso de "telemandos industriales" en la página → consolida autoridad temática ante Google</div>
+      </div>
+    </div>
+
+    <div class="fields-grid three">
+      <div class="field">
+        <div class="field-type">FAQ 1 <span class="tag kw">300 vol/mes · featured snippet</span></div>
+        <div class="field-content">¿Qué es un telemando industrial?</div>
+        <div class="field-sub">Respuesta directa en 40-60 palabras. Activa featured snippet para "telemando".</div>
+      </div>
+      <div class="field">
+        <div class="field-type">FAQ 2 <span class="tag kw">KD 0 · sin competencia</span></div>
+        <div class="field-content">¿Cuál es la diferencia entre 433 MHz y 868 MHz?</div>
+        <div class="field-sub">Respuesta breve + enlace al artículo de blog completo. Captura keyword de Tyroremotes.</div>
+      </div>
+      <div class="field">
+        <div class="field-type">FAQ 3 <span class="tag kw">CPC $45 · alta intención</span></div>
+        <div class="field-content">¿Qué es el interruptor de hombre muerto?</div>
+        <div class="field-sub">Alta intención comercial-seguridad. KD 0. Telemax actualmente ausente en SERP.</div>
+      </div>
+      <div class="field">
+        <div class="field-type">FAQ 4 <span class="tag">Transaccional</span></div>
+        <div class="field-content">¿Fabricáis mandos compatibles con Zepro y Dhollandia?</div>
+        <div class="field-sub">Confirmar compatibilidad + enlace directo a las landings específicas de cada marca.</div>
+      </div>
+      <div class="field">
+        <div class="field-type">FAQ 5 <span class="tag">Conversión</span></div>
+        <div class="field-content">¿Reparáis telemandos de otras marcas?</div>
+        <div class="field-sub">Servicio de reparación → enlace a /soporte-reparacion/ (página nueva a crear)</div>
+      </div>
+      <div class="field">
+        <div class="field-type">FAQ 6 <span class="tag">Confianza operativa</span></div>
+        <div class="field-content">¿Cuánto tarda el envío de un telemando?</div>
+        <div class="field-sub">Respuesta operativa (24-48h) → refuerza confianza en proceso de compra B2B</div>
+      </div>
+    </div>
+
+    <div class="schema-block">
+      <span class="s-key">"@context"</span>: <span class="s-val">"https://schema.org"</span>,<br>
+      <span class="s-key">"@type"</span>: <span class="s-val">"FAQPage"</span>,<br>
+      <span class="s-key">"mainEntity"</span>: [<br>
+      &nbsp;&nbsp;{ <span class="s-key">"@type"</span>: <span class="s-val">"Question"</span>, <span class="s-key">"name"</span>: <span class="s-val">"¿Qué es un telemando industrial?"</span>,<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="s-key">"acceptedAnswer"</span>: { <span class="s-key">"@type"</span>: <span class="s-val">"Answer"</span>, <span class="s-key">"text"</span>: <span class="s-val">"Un telemando industrial es..."</span> } },<br>
+      &nbsp;&nbsp;<span style="color:#666">// Repetir para cada FAQ</span><br>
+      ]
+    </div>
+    <div class="seo-note"><strong>Schema FAQPage:</strong> Implementar en la home + todas las landings de aplicación y producto. Activa resultados enriquecidos que ocupan más espacio en SERP y aumentan CTR un 20-30% sin necesidad de subir de posición. Coste de implementación: mínimo.</div>
+  </div>
+</div>
+
+<!-- SECCIÓN 6 FOOTER -->
+<div class="section-block">
+  <div class="section-header">
+    <div class="section-number">6</div>
+    <div class="section-title">Footer — Enlazado interno + Señales de confianza</div>
+    <div class="section-label">SEO interno · E-E-A-T</div>
+  </div>
+  <div class="section-body">
+    <div class="fields-grid three">
+      <div class="field">
+        <div class="field-type">Columna 1 — Navegación SEO</div>
+        <div class="field-content" style="line-height:2">Telemandos industriales<br>Mandos Zepro<br>Mandos Dhollandia<br>Telemandos para grúas<br>Telemandos para cabrestantes</div>
+        <div class="field-sub">Texto ancla con keywords exactas → refuerza enlazado interno hacia las páginas clave</div>
+      </div>
+      <div class="field">
+        <div class="field-type">Columna 2 — Soporte y conocimiento</div>
+        <div class="field-content" style="line-height:2">Reparación de telemandos<br>Repuestos y accesorios<br>Preguntas frecuentes<br>433 MHz vs 868 MHz<br>Interruptor de hombre muerto</div>
+        <div class="field-sub">Artículos de blog y páginas de soporte → construye autoridad temática del dominio</div>
+      </div>
+      <div class="field green">
+        <div class="field-type">Columna 3 — Confianza (E-E-A-T)</div>
+        <div class="field-content" style="line-height:2">Dirección física completa<br>Teléfono de contacto<br>Años de experiencia<br>Certificaciones CE<br>Horario de atención</div>
+        <div class="field-sub">Google valora señales de empresa real para posicionar negocios industriales B2B. Datos NAP consistentes.</div>
+      </div>
+    </div>
+    <div class="warn-note">💡 <strong>Corrección urgente:</strong> Los enlaces de RSS y Facebook solo tienen iconos sin texto. Cambiar a: <em>&lt;a href="..."&gt;Síguenos en Facebook&lt;/a&gt;</em>. Afecta a accesibilidad (Lighthouse detectado) y SEO de anclas.</div>
+  </div>
+</div>
+
+<!-- RESUMEN FINAL -->
+<div class="footer-note">
+  <h4>📋 Orden de implementación recomendado (máximo ROI)</h4>
+  <ul>
+    <li><strong>Hoy (30 min):</strong> Reescribir H1 y meta title de la home — mayor impacto inmediato</li>
+    <li><strong>Esta semana:</strong> Crear meta description (160 chars) + corregir ALT/TITLE de imágenes</li>
+    <li><strong>Semana 2:</strong> Reestructurar H2/H3 con keywords de cada sección (siguiendo esta guía)</li>
+    <li><strong>Semana 3:</strong> Implementar Schema FAQPage + añadir sección FAQ al home</li>
+    <li><strong>Semana 4:</strong> Optimizar nombres de categorías en tienda para que coincidan con keywords</li>
+    <li><strong>Mes 2:</strong> Crear hub /aplicaciones/ + landings Zepro/Dhollandia reforzadas</li>
+  </ul>
+</div>
+
+</div>
+</body>
+</html>
